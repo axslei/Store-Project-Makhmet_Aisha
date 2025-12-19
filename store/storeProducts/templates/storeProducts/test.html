@@ -1,0 +1,136 @@
+     {% load static %} <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h3 style="color:#2B3A67; font-weight:700; text-align:center;">
+ Organizing Templates in a Django App
+</h3>
+
+
+
+<div style="font-size:18px; line-height:1.6; color:#222;">
+
+
+
+<p>
+When we create a new Django app, such as <b style="color:#1E88E5;">storeProducts</b>, it is good practice to keep all files related to this app inside its own directory.  
+Each app should be <b style="color:#1565C0;">independent</b> — it must include everything it needs:
+<span style="color:#3949AB;">models</span>, <span style="color:#3949AB;">views</span>, <span style="color:#3949AB;">URLs</span>, <span style="color:#3949AB;">static files</span>, and <span style="color:#3949AB;">templates</span>.
+</p>
+
+
+
+<hr style="border:1px solid #BBDEFB;">
+
+
+
+<h4 style="color:#2E7D32;">📁 Creating the Templates Folder</h4>
+<p>
+Inside your app folder, create a new folder named <b>templates</b>.  
+This is where Django will search for HTML files used by your app.  
+However, it’s not enough to just make a folder called <b>templates</b> —  
+inside that folder, you must create <b>another folder with the same name as your app</b>.
+</p>
+
+
+
+<pre style="background:#F5F5F5; padding:15px; border-radius:10px; border-left:4px solid #64B5F6; font-size:16px;">
+storeProducts/
+ ├── templates/
+ │   └── storeProducts/
+ │       └── test.html
+</pre>
+
+
+
+<p>
+This rule is <b style="color:#D32F2F;">very important</b> because Django projects often contain <b>multiple apps</b>.  
+Each app might have files like <i>index.html</i> or <i>base.html</i>.  
+If all these files were stored in one shared folder, Django wouldn’t know which file belongs to which app.  
+By using the same name as the app (e.g. <b>templates/storeProducts</b>), Django can always locate the correct template.
+</p>
+
+
+
+<hr style="border:1px solid #BBDEFB;">
+
+
+
+<h4 style="color:#6A1B9A;">🗂️ Full Folder Hierarchy Example</h4>
+
+
+
+<pre style="background:#FAFAFA; padding:15px; border-radius:10px; border-left:4px solid #AB47BC; font-size:16px;">
+store/                     ← external folder (whole project)
+│
+├── store/                 ← internal folder with project settings (settings.py, urls.py)
+│
+├── storeProducts/         ← your app folder
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   │   └── storeProducts/
+│   │       └── test.html
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── admin.py
+│
+└── manage.py
+</pre>
+
+
+
+<hr style="border:1px solid #BBDEFB;">
+
+
+
+<h4 style="color:#1565C0;">🌐 Rendering the Template</h4>
+
+
+
+<p>
+When you want to display an HTML page in your browser, Django will automatically look inside:
+</p>
+
+
+
+<pre style="background:#E3F2FD; padding:10px; border-radius:8px; border-left:4px solid #42A5F5; font-size:16px;">
+storeProducts/templates/storeProducts/
+</pre>
+
+
+
+<p>
+So, in your <b>views.py</b>, you can simply write:
+</p>
+
+
+
+<pre style="background:#F1F8E9; padding:15px; border-radius:10px; border-left:4px solid #81C784; font-size:16px;">
+from django.shortcuts import render
+
+
+
+def test_view(request):
+    return render(request, 'storeProducts/test.html')
+</pre>
+
+
+
+<p style="font-size:17px;">
+💬 This tells Django:  
+<b>“Render the file named <span style='color:#1E88E5;'>test.html</span> located inside
+<span style='color:#1E88E5;'>templates/storeProducts</span>.”</b>  
+Django will find and display it correctly because we followed the proper structure.
+</p>
+
+
+
+</div>
+
+
+
+
+</body>
+</html>
